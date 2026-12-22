@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>茶頂山上露營區｜開闊大草皮・遠眺85大樓・平原夜景</title>
+  <meta name="description" content="茶頂山上露營區擁有開闊平坦大草皮、晨霧山嵐與璀璨平原夜景，天氣晴朗可遠眺高雄85大樓與50大樓，鄰近天雲宮清幽景點，歡迎來電預約露營。" />
+  <meta property="og:title" content="茶頂山上露營區｜慢享山嵐與平原夜色" />
+  <meta property="og:description" content="開闊大草皮、遠眺85大樓與百萬夜景，鄰近天雲宮，歡迎來電預約。" />
+  <meta property="og:image" content="images/lawn-clouds.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: 思源宋體 + 思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    ============================================================
+    【快速修改指南】上線前請替換以下標示 [待確認] 的實際資訊：
+    1. 訂位電話：搜尋 "0900-000-000" 與 "tel:+886900000000"
+    2. 營區地址與 Google 地圖連結：搜尋 "https://maps.google.com"
+    3. 營位價格、帳數、進拔營時間：請見「營位與收費」區塊
+    ============================================================
+  -->
+
+  <!-- 頂部導覽列 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="茶頂山上露營區首頁">
+        <span class="brand-mark" aria-hidden="true">茶</span>
+        <div class="brand-text">
+          <span class="brand-name">茶頂山上</span>
+          <span class="brand-sub">CHADING SHANSHANG CAMP</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="主導覽">
+        <a href="#highlights">營區特色</a>
+        <a href="#zones">營位收費</a>
+        <a href="#scenery">晝夜美景</a>
+        <a href="#gallery">實景相簿</a>
+        <a href="#nearby">周邊順遊</a>
+        <a href="#rules">營區公約</a>
+        <a href="#contact">交通訂位</a>
+      </nav>
+
+      <a href="tel:+886900000000" class="btn btn-primary header-cta">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        電話訂位
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- 手機版折疊選單 -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#highlights">營區特色</a>
+      <a href="#zones">營位與收費</a>
+      <a href="#scenery">晝夜美景</a>
+      <a href="#gallery">實景相簿</a>
+      <a href="#nearby">周邊順遊・天雲宮</a>
+      <a href="#rules">營區公約</a>
+      <a href="#contact">交通指引與訂位</a>
+    </div>
+  </header>
+
+  <!-- 首頁滿版主視覺 Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/lawn-clouds.jpg" alt="茶頂山上露營區開闊綠草皮與山巒雲彩" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <p class="hero-eyebrow">遠離塵囂・山林微風・開闊草皮</p>
+      <h1 class="hero-title">茶頂山上<br /><span>在晨霧與平原夜色之間安營</span></h1>
+      <p class="hero-desc">
+        坐擁大片平坦翠綠草皮與綠樹竹林環抱。清晨迎著山嵐醒來，白天遠眺高雄 85 大樓與 50 大樓，入夜將平原萬家燈火盡收眼底。
+      </p>
+
+      <div class="hero-tags">
+        <span>開闊平坦大草皮</span>
+        <span>遠眺 85 大樓</span>
+        <span>平原百萬夜景</span>
+        <span>鄰近天雲宮地標</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="tel:+886900000000" class="btn btn-accent btn-lg">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          立即來電預約訂位
+        </a>
+        <a href="#zones" class="btn btn-outline-light btn-lg">查看營位與收費</a>
+      </div>
+    </div>
+
+    <a href="#highlights" class="scroll-hint" aria-label="往下瀏覽">
+      <span>往下探索</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- 營區四大特色 -->
+  <section class="section" id="highlights">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">WHY CHADING SHANSHANG</span>
+        <h2>茶頂山上的四大迷人風景</h2>
+        <p>沒有過度商業化的喧鬧，留給您最純粹的寬敞草地、山林綠意與日夜交替的天際線。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3 19h18M5 19l7-13 7 13M12 6v13"/>
+            </svg>
+          </div>
+          <h3>開闊平坦大草皮</h3>
+          <p>大片修剪整齊的平坦草皮，無論是一房一廳大帳、天幕或親子草地奔跑，都享有寬敞不擁擠的活動空間。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3 20l5-9 4 5 3-4 6 8H3z"/>
+              <circle cx="17" cy="6" r="2"/>
+            </svg>
+          </div>
+          <h3>晴日遠眺高雄地標</h3>
+          <p>居高臨下的絕佳視野，能見度佳時可一眼望穿平原，清晰遠眺高雄 85 大樓與 50 大樓天際線。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </div>
+          <h3>靜謐璀璨平原夜景</h3>
+          <p>日落晚霞之後，山下點起萬家燈火，坐在帳篷前泡壺好茶，享受微風吹拂與閃爍的百萬夜色。</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>鄰近天雲宮好導航</h3>
+          <p>鄰近莊嚴清幽的「天雲宮」，不僅是山路行車最安心的明確地標，也是早晨散步、樹蔭乘涼的好去處。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 營位介紹與收費標準 -->
+  <section class="section section-tinted" id="zones">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">CAMP ZONES &amp; RATES</span>
+        <h2>營位介紹與收費方式</h2>
+        <p>所有區域均採電話預約制，建議提前來電確認空位與包區需求。</p>
+      </div>
+
+      <div class="zone-grid">
+        <!-- 區域 1 -->
+        <article class="zone-card">
+          <div class="zone-media">
+            <img src="images/lawn-morning.jpg" alt="開闊草皮營位區實景" loading="lazy" />
+            <span class="zone-badge">最受歡迎</span>
+          </div>
+          <div class="zone-body">
+            <h3>開闊大草皮區</h3>
+            <p class="zone-desc">視野最寬闊的平坦草地，草皮厚實好下釘，設有草地電源柱，適合好友相約團露或家庭大帳搭設。</p>
+            <ul class="zone-specs">
+              <li><strong>營位尺寸：</strong>約 5 × 8 公尺 <span class="placeholder-tag">待確認</span></li>
+              <li><strong>可搭帳數：</strong>共 X 帳（可包區） <span class="placeholder-tag">待確認</span></li>
+              <li><strong>地面類型：</strong>平坦草皮（附電源供應）</li>
+            </ul>
+            <div class="zone-price-row">
+              <div>
+                <span class="price-label">假日 / 帳</span>
+                <span class="price-value">NT$ 1,000 <small class="placeholder-tag">示意</small></span>
+              </div>
+              <a href="tel:+886900000000" class="btn btn-primary btn-sm">來電詢問</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 區域 2 -->
+        <article class="zone-card">
+          <div class="zone-media">
+            <img src="images/lawn-trees.jpg" alt="果樹林蔭草皮區實景" loading="lazy" />
+            <span class="zone-badge badge-soft">自然樹蔭</span>
+          </div>
+          <div class="zone-body">
+            <h3>樹蔭果樹草皮區</h3>
+            <p class="zone-desc">成排綠樹點綴於草皮之間，白天享有自然光影與微風樹蔭，適合喜歡清幽氛圍、輕裝悠閒露營的旅人。</p>
+            <ul class="zone-specs">
+              <li><strong>營位尺寸：</strong>約 5 × 7 公尺 <span class="placeholder-tag">待確認</span></li>
+              <li><strong>可搭帳數：</strong>共 X 帳 <span class="placeholder-tag">待確認</span></li>
+              <li><strong>地面類型：</strong>草皮＋自然樹蔭</li>
+            </ul>
+            <div class="zone-price-row">
+              <div>
+                <span class="price-label">假日 / 帳</span>
+                <span class="price-value">NT$ 1,000 <small class="placeholder-tag">示意</small></span>
+              </div>
+              <a href="tel:+886900000000" class="btn btn-primary btn-sm">來電詢問</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 區域 3 -->
+        <article class="zone-card">
+          <div class="zone-media">
+            <img src="images/camp-containers.jpg" alt="貨櫃空間與草皮區實景" loading="lazy" />
+            <span class="zone-badge badge-soft">包區推薦</span>
+          </div>
+          <div class="zone-body">
+            <h3>貨櫃旁草皮／包區空間</h3>
+            <p class="zone-desc">鄰近營區特色天藍貨櫃與公共設施，取水用電便利，非常適合家族聚會、車隊或三五好友包場同樂。</p>
+            <ul class="zone-specs">
+              <li><strong>使用方式：</strong>依人數與帳數彈性安排 <span class="placeholder-tag">待確認</span></li>
+              <li><strong>夜衝服務：</strong>週五 18:00 後可夜衝（半價） <span class="placeholder-tag">示意</span></li>
+              <li><strong>鄰近設施：</strong>水電、衛浴、停車區步行可達</li>
+            </ul>
+            <div class="zone-price-row">
+              <div>
+                <span class="price-label">包區方案</span>
+                <span class="price-value">來電洽詢</span>
+              </div>
+              <a href="tel:+886900000000" class="btn btn-primary btn-sm">來電詢問</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 公共設施一覽 -->
+      <div class="facilities-bar">
+        <div class="facilities-title">營區基礎設施</div>
+        <div class="facilities-list">
+          <span>⚡ 草皮電源插座</span>
+          <span>🚿 熱水衛浴空間</span>
+          <span>🅿️ 營區停車空間</span>
+          <span>🌳 廣闊綠地活動區</span>
+          <span>🚰 公共洗滌水槽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 晝夜大景專區（深色沉浸式） -->
+  <section class="section section-dark" id="scenery">
+    <div class="container">
+      <div class="section-head section-head-light">
+        <span class="section-kicker">DAY &amp; NIGHT PANORAMA</span>
+        <h2>白日遠眺城市地標・入夜獨享璀璨燈海</h2>
+        <p>站在茶頂山上，天氣晴朗時可遠望高雄 85 大樓與 50 大樓；當夜幕降臨，滿片星點般的平原夜景就在眼前展開。</p>
+      </div>
+
+      <div class="panorama-grid">
+        <figure class="panorama-card" data-lightbox="images/view-night.jpg" data-caption="入夜後從山林間俯瞰平原萬家燈火夜景">
+          <img src="images/view-night.jpg" alt="茶頂山上夜間俯瞰平原夜景" loading="lazy" />
+          <figcaption>
+            <span class="pano-tag">NIGHT VIEW</span>
+            <h3>平原百萬夜景</h3>
+            <p>無須遠行，夜晚在營區就能靜靜欣賞山下閃耀的燈火與晚風。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="panorama-card" data-lightbox="images/view-85-tower.jpg" data-caption="天氣晴朗時可遠眺高雄 85 大樓與 50 大樓">
+          <img src="images/view-85-tower.jpg" alt="從茶頂山上遠眺高雄85大樓與50大樓" loading="lazy" />
+          <figcaption>
+            <span class="pano-tag">DAYLIGHT VISTA</span>
+            <h3>遠眺 85 大樓 &amp; 50 大樓</h3>
+            <p>白日視野開闊無遮蔽，清晰望見南台灣經典城市天際線。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 實景相簿（含分類篩選與燈箱） -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">PHOTO GALLERY</span>
+        <h2>營區實景相簿</h2>
+        <p>點擊任一張照片可放大瀏覽完整畫面。</p>
+      </div>
+
+      <div class="gallery-filters" role="tablist" aria-label="相簿分類">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部實景</button>
+        <button class="filter-btn" data-filter="camp" role="tab" aria-selected="false">草皮營地</button>
+        <button class="filter-btn" data-filter="view" role="tab" aria-selected="false">日夜遠景</button>
+        <button class="filter-btn" data-filter="nearby" role="tab" aria-selected="false">周邊天雲宮</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <button class="gallery-item" data-category="camp" data-lightbox="images/lawn-clouds.jpg" data-caption="開闊草皮與金黃雲彩">
+          <img src="images/lawn-clouds.jpg" alt="開闊草皮與金黃雲彩" loading="lazy" />
+          <span class="gallery-cap">大草皮與山巒雲彩</span>
+        </button>
+
+        <button class="gallery-item" data-category="camp" data-lightbox="images/lawn-sunset.jpg" data-caption="傍晚微光下的翠綠草皮營地">
+          <img src="images/lawn-sunset.jpg" alt="傍晚微光下的翠綠草皮營地" loading="lazy" />
+          <span class="gallery-cap">傍晚柔光大草皮</span>
+        </button>
+
+        <button class="gallery-item" data-category="camp" data-lightbox="images/camp-containers.jpg" data-caption="晨霧中的草皮、果樹與藍色貨櫃屋">
+          <img src="images/camp-containers.jpg" alt="晨霧中的草皮、果樹與藍色貨櫃屋" loading="lazy" />
+          <span class="gallery-cap">晨霧草皮與貨櫃屋</span>
+        </button>
+
+        <button class="gallery-item" data-category="camp" data-lightbox="images/lawn-morning.jpg" data-caption="清晨薄霧環繞的寬敞草皮區">
+          <img src="images/lawn-morning.jpg" alt="清晨薄霧環繞的寬敞草皮區" loading="lazy" />
+          <span class="gallery-cap">清晨薄霧草皮</span>
+        </button>
+
+        <button class="gallery-item" data-category="camp" data-lightbox="images/lawn-trees.jpg" data-caption="成排綠樹點綴的草皮營位">
+          <img src="images/lawn-trees.jpg" alt="成排綠樹點綴的草皮營位" loading="lazy" />
+          <span class="gallery-cap">樹蔭草皮營位</span>
+        </button>
+
+        <button class="gallery-item" data-category="camp" data-lightbox="images/lawn-power.jpg" data-caption="草皮區電源柱與翠綠竹林背景">
+          <img src="images/lawn-power.jpg" alt="草皮區電源柱與翠綠竹林背景" loading="lazy" />
+          <span class="gallery-cap">草皮電源與竹林景致</span>
+        </button>
+
+        <button class="gallery-item" data-category="view" data-lightbox="images/view-85-tower.jpg" data-caption="晴天遠眺高雄 85 大樓與 50 大樓">
+          <img src="images/view-85-tower.jpg" alt="晴天遠眺高雄 85 大樓與 50 大樓" loading="lazy" />
+          <span class="gallery-cap">遠眺 85 與 50 大樓</span>
+        </button>
+
+        <button class="gallery-item" data-category="view" data-lightbox="images/view-night.jpg" data-caption="茶頂山上夜間平原燈火">
+          <img src="images/view-night.jpg" alt="茶頂山上夜間平原燈火" loading="lazy" />
+          <span class="gallery-cap">山林間的平原夜景</span>
+        </button>
+
+        <button class="gallery-item" data-category="nearby" data-lightbox="images/temple-gate.jpg" data-caption="周邊地標：天雲宮牌樓">
+          <img src="images/temple-gate.jpg" alt="天雲宮牌樓" loading="lazy" />
+          <span class="gallery-cap">天雲宮牌樓地標</span>
+        </button>
+
+        <button class="gallery-item" data-category="nearby" data-lightbox="images/temple-plaza.jpg" data-caption="天雲宮前大樹廣場與紅燈籠遠山">
+          <img src="images/temple-plaza.jpg" alt="天雲宮前大樹廣場與紅燈籠遠山" loading="lazy" />
+          <span class="gallery-cap">老樹廣場與山景</span>
+        </button>
+
+        <button class="gallery-item" data-category="nearby" data-lightbox="images/temple-trees.jpg" data-caption="百年大樹下的石桌椅乘涼區">
+          <img src="images/temple-trees.jpg" alt="百年大樹下的石桌椅乘涼區" loading="lazy" />
+          <span class="gallery-cap">大樹下石桌椅休憩區</span>
+        </button>
+
+        <button class="gallery-item" data-category="nearby" data-lightbox="images/temple-altar.jpg" data-caption="慈雲寶殿清幽參拜空間">
+          <img src="images/temple-altar.jpg" alt="慈雲寶殿" loading="lazy" />
+          <span class="gallery-cap">慈雲寶殿靜心參拜</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 周邊順遊：天雲宮 -->
+  <section class="section section-tinted" id="nearby">
+    <div class="container nearby-layout">
+      <div class="nearby-text">
+        <span class="section-kicker">NEARBY LANDMARK</span>
+        <h2>周邊順遊｜天雲宮・慈雲寶殿</h2>
+        <p>
+          露營之餘，不妨沿著山路漫步至鄰近的<strong>「天雲宮」</strong>。高聳莊嚴的傳統牌樓後方，藏著一片被參天老樹環抱的寧靜廣場。
+        </p>
+        <p>
+          午後可在大樹下的石桌椅泡茶乘涼、眺望遠山層巒，感受在地山林的人文溫度；對於初次造訪的露友來說，天雲宮也是上山途中最清楚安心的行車地標。
+        </p>
+        <ul class="nearby-list">
+          <li><strong>靜心散步：</strong>早晨或傍晚步行即可輕鬆造訪</li>
+          <li><strong>樹蔭休憩：</strong>老樹成蔭與石桌石椅，適合長輩與親子歇腳</li>
+          <li><strong>行車地標：</strong>導航搭配天雲宮指引，不怕迷路走進山間小徑</li>
+        </ul>
+      </div>
+
+      <div class="nearby-collage">
+        <figure class="collage-main" data-lightbox="images/temple-gate.jpg" data-caption="天雲宮牌樓">
+          <img src="images/temple-gate.jpg" alt="天雲宮牌樓" loading="lazy" />
+        </figure>
+        <figure class="collage-sub" data-lightbox="images/temple-trees.jpg" data-caption="大樹下石桌椅乘涼區">
+          <img src="images/temple-trees.jpg" alt="大樹下石桌椅乘涼區" loading="lazy" />
+        </figure>
+        <figure class="collage-sub" data-lightbox="images/temple-plaza.jpg" data-caption="天雲宮廣場遠眺群山">
+          <img src="images/temple-plaza.jpg" alt="天雲宮廣場遠眺群山" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 營區公約與須知 -->
+  <section class="section" id="rules">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">CAMPING GUIDELINES</span>
+        <h2>入營須知與營區公約</h2>
+        <p>為了維護每位露友的休憩品質與草皮環境，請共同遵守以下規範。</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>進拔營時間 <span class="placeholder-tag">待確認</span></h3>
+          <ul>
+            <li><strong>入營時間：</strong>當日 13:00 後（夜衝為 18:00–21:00）</li>
+            <li><strong>拔營時間：</strong>隔日 12:00 前離場，以利草皮整理</li>
+            <li>連續假期進拔營時間將依現場公告微調</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>草皮保護與用火安全</h3>
+          <ul>
+            <li>烤肉架、焚火台請務必使用<strong>高腳架並墊護草墊</strong>，嚴禁直接於草地生火。</li>
+            <li>熱鍋、炭灰請完全熄滅後再投入指定區域，勿直接傾倒於草皮。</li>
+            <li>營區插座僅供一般露營照明與充電，請勿使用高功率電器（如電暖爐、電磁爐）。</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>夜間寧靜時段</h3>
+          <ul>
+            <li>晚間 <strong>22:00 至隔日 07:00</strong> 為夜間管制時段，請放低談話音量。</li>
+            <li>嚴禁施放煙火、鞭炮，並請勿大聲播放擴音設備或唱卡拉 OK。</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>環境整潔與寵物規範</h3>
+          <ul>
+            <li>請落實垃圾分類與廚餘回收，離營前保持營位乾淨整潔。</li>
+            <li>攜帶毛小孩請繫牽繩並隨手清理排泄物，避免影響其他露友。<span class="placeholder-tag">待確認</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交通指引與電話訂位 -->
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <span class="section-kicker">RESERVATION &amp; LOCATION</span>
+          <h2>立即來電預約茶頂山上</h2>
+          <p class="contact-lead">
+            本營區由營主親自接待，採<strong>電話預約制</strong>。無論是查詢空位、確認包區或詢問上山路況，歡迎直接來電洽詢！
+          </p>
+
+          <div class="phone-highlight">
+            <span class="phone-label">營主預約專線 <span class="placeholder-tag">待確認</span></span>
+            <a href="tel:+886900000000" class="phone-number">0900-000-000</a>
+            <span class="phone-hours">建議來電時段：每日 08:00 – 21:00</span>
+          </div>
+
+          <div class="contact-actions">
+            <a href="tel:+886900000000" class="btn btn-accent btn-lg">
+              📞 手機點擊直接撥號
+            </a>
+            <a href="https://maps.google.com/?q=天雲宮" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+              📍 開啟 Google 地圖導航
+            </a>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>交通與行車提醒</h3>
+          <dl class="location-list">
+            <div>
+              <dt>營區地址</dt>
+              <dd>（請填入完整地址）<span class="placeholder-tag">待確認</span></dd>
+            </div>
+            <div>
+              <dt>導航建議</dt>
+              <dd>建議先導航至<strong>「天雲宮」</strong>再依指標前往營區，避免導航系統帶入狹窄產業道路。</dd>
+            </div>
+            <div>
+              <dt>預約提醒</dt>
+              <dd>山區偶有訊號較弱時段，若電話未接聽，營主稍後將回電聯繫，或請稍候再撥。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">茶頂山上露營區</div>
+        <p class="footer-sub">開闊大草皮・遠眺 85 大樓・平原夜景</p>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> 茶頂山上露營區 All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手機版固定底部快速操作列（專為電話訂位優化） -->
+  <div class="mobile-sticky-bar" aria-label="快速聯絡列">
+    <a href="tel:+886900000000" class="sticky-call">📞 立即來電訂位</a>
+    <a href="https://maps.google.com/?q=天雲宮" target="_blank" rel="noopener noreferrer" class="sticky-map">📍 開啟導航</a>
+  </div>
+
+  <!-- 相簿燈箱 Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="相片放大檢視">
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉視窗">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
