@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>ETF 月領息</title>
+<meta name="claude:search" content="A phone-first Taiwan ETF income planner in Traditional Chinese. It works out monthly dividends from a budget, a buy and sell plan, ex-dividend reminders, second-generation health premium avoidance, long-term projections with inflation, and a private log of trades and dividends received. White or dark ground, red accents, bottom tab bar. Also: dividend calculator, portfolio tracker, 高股息、存股、除息提醒、持股紀錄.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="ETF 月領息">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ETF 月領息</h1>
+  <p id="stamp">行情讀取中</p>
+</header>
+<div id="boot" role="status">
+  <p id="boot-text">正在準備計算程式</p>
+  <progress id="boot-bar" max="100" value="0"></progress>
+</div>
+<p id="problem" class="problem" role="alert" hidden></p>
+
+<main>
+  <section id="view-home" class="view">
+    <div id="home-main"></div>
+    <div id="home-remind"></div>
+  </section>
+
+  <section id="view-plan" class="view" hidden>
+    <div id="plan-main"></div>
+  </section>
+
+  <section id="view-future" class="view" hidden>
+    <div id="future-main"></div>
+  </section>
+
+  <section id="view-ledger" class="view" hidden>
+    <p id="ledger-state" class="note" role="status">紀錄讀取中</p>
+    <div id="ledger-top"></div>
+    <form id="entry-form" class="panel">
+      <h2>記一筆</h2>
+      <div class="segments" role="radiogroup" aria-label="類型">
+        <label><input type="radio" name="kind" id="kind-buy" value="buy" checked><span>買進</span></label>
+        <label><input type="radio" name="kind" id="kind-sell" value="sell"><span>賣出</span></label>
+        <label><input type="radio" name="kind" id="kind-dividend" value="dividend"><span>領息</span></label>
+        <label><input type="radio" name="kind" id="kind-split" value="split"><span>分割</span></label>
+      </div>
+      <div class="fields">
+        <label>日期<input id="entry-day" type="date" required></label>
+        <label>代號<input id="entry-code" list="codes" autocomplete="off" autocapitalize="characters" placeholder="0056" required></label>
+        <label id="label-shares"><span>股數</span><input id="entry-shares" inputmode="numeric" autocomplete="off"></label>
+        <label id="label-price"><span>成交價</span><input id="entry-price" inputmode="decimal" autocomplete="off" required></label>
+        <label id="label-fee"><span>手續費</span><input id="entry-fee" inputmode="decimal" autocomplete="off" placeholder="留空自動算"></label>
+        <label id="label-tax"><span>證交稅</span><input id="entry-tax" inputmode="decimal" autocomplete="off" placeholder="留空自動算"></label>
+        <label class="wide">備註<input id="entry-note" maxlength="200" autocomplete="off"></label>
+      </div>
+      <datalist id="codes"></datalist>
+      <button id="entry-save" class="primary" disabled>存這一筆</button>
+      <p id="entry-message" class="note" role="status"></p>
+    </form>
+    <div id="ledger-main"></div>
+    <div class="row">
+      <button type="button" id="csv-export">匯出 CSV</button>
+      <button type="button" id="csv-pick">匯入 CSV</button>
+      <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p class="note"><span id="ledger-where">紀錄只有你自己的帳號看得到。</span>電腦版的紀錄不會自動同步，可以從電腦版匯出 CSV，再從這裡匯入。</p>
+  </section>
+
+  <section id="view-setup" class="view" hidden>
+    <form id="setup-form">
+      <div id="setup-fields"></div>
+      <h2>要買哪些 ETF</h2>
+      <div id="setup-codes"></div>
+      <h3>其他代號</h3>
+      <p class="note">清單外的 ETF 或個股，查得到股價就能加入。「只計入」會算進總資產與領息，但不安排買賣。</p>
+      <div class="add">
+        <label>代號<input id="custom-code" list="codes" autocomplete="off" autocapitalize="characters" placeholder="00679B"></label>
+        <label>類型<select id="custom-kind"><option value="high_dividend">高股息</option><option value="market_cap">市值型</option><option value="other">只計入</option></select></label>
+        <button type="button" id="custom-add">加入</button>
+      </div>
+      <p id="custom-message" class="note" role="status"></p>
+      <div id="custom-list"></div>
+      <details id="tuning"><summary>各檔微調</summary>
+        <p class="note">知道確切數字時才需要填；留空就用歷史配息推算，以及上面的股利所得占比。</p>
+        <div id="tuning-rows"></div>
+      </details>
+      <button type="button" id="setup-reset">全部改回預設值</button>
+      <p id="setup-saved" class="note" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>股價與配息來自證交所、櫃買中心與 Yahoo 財經的公開資料，標示日期為收盤日，不是盤中即時價。配息與報酬都是依歷史紀錄的估算，不是保證，也不是投資建議。</p>
+</footer>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">復原</button></div>
+<nav aria-label="頁面">
+  <a href="#home">總覽</a><a href="#plan">計畫</a><a href="#future">試算</a><a href="#ledger">紀錄</a><a href="#setup">設定</a>
+</nav>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

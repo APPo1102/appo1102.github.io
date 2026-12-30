@@ -1,0 +1,4 @@
+py/pyodide.js, py/pyodide.asm.js, py/pyodide.asm.wasm: Pyodide 0.28.0, Mozilla Public License 2.0,
+https://github.com/pyodide/pyodide (unmodified).
+py/library.json: a subset of the Python 3.13 standard library (Python Software Foundation License,
+https://docs.python.org/3/license.html), Pyodide's own Python modules, and this project's stocktrade modules.
