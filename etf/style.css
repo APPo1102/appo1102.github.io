@@ -107,3 +107,4 @@ nav a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--accent)}
   justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:3}
 #toast button{border-color:var(--bg);flex:none}
 @media(min-width:620px){.bars{height:260px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.alert>p{margin:0 0 6px}.alert>p:last-child{margin:0}

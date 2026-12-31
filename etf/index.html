@@ -38,6 +38,7 @@
 
   <section id="view-ledger" class="view" hidden>
     <p id="ledger-state" class="note" role="status">紀錄讀取中</p>
+    <div id="ledger-split"></div>
     <div id="ledger-top"></div>
     <form id="entry-form" class="panel">
       <h2>記一筆</h2>
@@ -72,7 +73,9 @@
   <section id="view-setup" class="view" hidden>
     <form id="setup-form">
       <div id="setup-fields"></div>
+      <p class="note">股利所得占比：填 100% 只有對補充保費是最保守的算法。所得稅級距 5% 時，占比越高退稅算得越多，可能高估。</p>
       <h2>要買哪些 ETF</h2>
+      <div id="setup-overlap" aria-live="polite"></div>
       <div id="setup-codes"></div>
       <h3>其他代號</h3>
       <p class="note">清單外的 ETF 或個股，查得到股價就能加入。「只計入」會算進總資產與領息，但不安排買賣。</p>
@@ -83,6 +86,7 @@
       </div>
       <p id="custom-message" class="note" role="status"></p>
       <div id="custom-list"></div>
+      <div id="custom-overlap"></div>
       <details id="tuning"><summary>各檔微調</summary>
         <p class="note">知道確切數字時才需要填；留空就用歷史配息推算，以及上面的股利所得占比。</p>
         <div id="tuning-rows"></div>

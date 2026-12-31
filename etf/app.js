@@ -29,7 +29,7 @@
       ["ratio", "高股息占比（%）", "其餘買市值型"], ["reinvest", "領到的股息自動再買進", "", "check"]]],
     ["已經有的持股", [["holdings", "代號:股數，用逗號隔開", "例如 0056:3000, 00878:2000", "wide"]]],
     ["稅費與補充保費", [["strategy", "補充保費怎麼處理", "", "strategy"], ["bracket", "所得稅級距（%）"], ["discount", "手續費折數", "六折填 0.6"],
-      ["income_ratio", "股利所得占比（%）", "配息裡要算保費的比例"], ["rate", "補充保費費率（%）"], ["threshold", "單筆門檻（元）"]]],
+      ["income_ratio", "股利所得占比（%）", "配息裡屬於股利的比例"], ["rate", "補充保費費率（%）"], ["threshold", "單筆門檻（元）"]]],
     ["試算與提醒", [["years", "試算幾年"], ["inflation", "每年通膨（%）"], ["remind", "除息前幾天提醒"]]],
   ];
   const SAVED = "etf-income:"; // 同一個網域底下可能還有別的網頁，前面加名字才不會混在一起
@@ -54,6 +54,7 @@
   const bullets = (rows) => rows.length ? `<ul class="plain">${rows.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "";
   const facts = (rows) => `<dl class="facts">${rows.map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`).join("")}</dl>`;
   const fold = (key, title, body) => `<details data-key="${key}"><summary>${title}</summary><div>${body}</div></details>`;
+  const estimated = (yes) => yes ? '<span class="tag">推估</span>' : '<span class="tag">已公告</span>';
   const table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map((h, i) => `<th${i ? ' class="r"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${i ? ' class="r"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const etf = (row) => `<b>${esc(row.code)}</b> ${esc(row.name)}`;
 
@@ -93,6 +94,12 @@
   }
 
   /* ---------------------------------------------------------------- 總覽 */
+  /* 漲跌同步的提醒：有同步的用醒目的樣式，只有「沒有比對」就用一般說明 */
+  function overlapBox() {
+    const { lines, alert } = result.overlap;
+    return lines.length ? `<div class="${alert ? "alert" : "note"}">${lines.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : "";
+  }
+
   function drawHome() {
     const p = result.plan, chosen = month ?? p.peak.month - 1, m = p.months[chosen];
     const gap = p.target ? p.target.monthly - p.monthly : 0;
@@ -100,6 +107,7 @@
       : p.target.budget ? `離目標還差 ${money(gap)} 元；一次投入約 ${wan(p.target.budget)}可達標` : `離目標還差 ${money(gap)} 元；照目前設定加錢也到不了`;
     put("home-main", `
       ${result.reminders.banner ? `<p class="alert">${esc(result.reminders.banner)}</p>` : ""}
+      ${(result.ledger?.splits ?? []).map((s) => `<p class="alert">${esc(s.text)} 請到「紀錄」頁補上。</p>`).join("")}
       <h2>照計畫買齊後，每月平均實領</h2>
       <p class="big num">${money(p.monthly)}<small>元</small></p>
       <p>${need}</p>
@@ -114,13 +122,16 @@
         ["投入總額", wan(p.total_budget), `高股息 ${pct(p.high, 0)}、市值型 ${pct(p.market_cap, 0)}`],
         ["剩餘現金", `${money(p.cash)} 元`],
       ])}
+      ${overlapBox()}
       ${bullets(p.notes)}`);
 
     const r = result.reminders;
     put("home-remind", `<h2>接下來的除息日</h2>
-      ${r.rows.length ? list(r.rows.map((x) => line(`${etf(x)} ${x.soon ? '<span class="tag hot">快到了</span>' : ""}`,
-        `${md(x.ex)} <small>${x.days > 0 ? `${x.days} 天後` : "今天"}</small>`,
-        `${md(x.last)} 前買進才領得到。每股約 ${price(x.amount)} 元，${x.actual ? "手上" : "計畫"} ${money(x.shares)} 股約領 ${money(x.income)} 元${x.pay ? `，${md(x.pay)} 入帳` : ""}（${esc(x.status)}）`))) : "<p>還沒有持股或計畫。</p>"}
+      ${r.official ? '<p class="note">標「推估」的還沒公告，日期照歷年同期推算，實際可能差一週以上；公告後才會變成確定的日期。</p>'
+        : '<p class="alert">這次沒有抓到證交所的除息公告，沒標「已公告」的日期都是推估，買進前請先到證交所或投信網站確認。</p>'}
+      ${r.rows.length ? list(r.rows.map((x) => line(`${etf(x)} ${estimated(!x.confirmed)} ${x.soon ? '<span class="tag hot">快到了</span>' : ""}`,
+        `${x.confirmed ? "" : "約 "}${md(x.ex)} <small>${x.days > 0 ? `${x.days} 天後` : "今天"}</small>`,
+        `${x.confirmed ? `最晚 ${md(x.last)} 買進才領得到` : `最晚約 ${md(x.last)} 買進（日期還沒公告）`}。每股約 ${price(x.amount)} 元，${x.actual ? "手上" : "計畫"} ${money(x.shares)} 股約領 ${money(x.income)} 元${x.pay ? `，${md(x.pay)} 入帳` : ""}（${esc(x.status)}）`))) : "<p>還沒有持股或計畫。</p>"}
       ${r.waiting.length ? `<h3>已除息、等入帳</h3>${list(r.waiting.map((x) => line(etf(x), `${money(x.income)} 元`, `${md(x.pay)} 入帳`)))}` : ""}
       <div class="row"><button type="button" id="ics">存成行事曆檔</button></div>`);
   }
@@ -146,7 +157,7 @@
       ${over.length ? list(over.map((a) => line(etf(a), `單筆 ${money(a.payment)} 元`, esc(a.text)))) : ""}
       <h2>細節</h2>
       ${fold("safe", "每檔還能再買多少", list(p.advices.map((a) => line(etf(a), `單筆約 ${money(a.payment)}`, esc(a.text)))))}
-      ${fold("season", "未來一年每期配息", table(["除息日", "每股", "預計領"], p.season.map((s) => [`${ymd(s.when)}<br>${etf(s)}${s.confirmed ? ' <span class="tag">已公告</span>' : ""}`, `${price(s.amount)}<br>${pct(s.yield, 2)}`, money(s.income)])))}
+      ${fold("season", "未來一年每期配息", table(["除息日", "每股", "預計領"], p.season.map((s) => [`${ymd(s.when)}<br>${etf(s)} ${estimated(!s.confirmed)}`, `${price(s.amount)}<br>${pct(s.yield, 2)}`, money(s.income)])))}
       ${fold("timeline", "逐月領息與投入", table(["月份", "實領", "買進", "市值"], p.timeline.map((t) => [esc(t.when.replace("-", "/")), money(t.net), money(t.bought), wan(t.value)])))}
       ${fold("rotation", "賣掉換股賺股息划算嗎", `<p>${esc(rot.verdict)}</p>
         ${rot.backtest ? table(["年度", "持有", "輪動"], rot.backtest.yearly.map(([y, a, b]) => [y, signedPct(a), signedPct(b)])) : ""}
@@ -189,7 +200,9 @@
         ${facts([["市值", wan(L.value), `成本 ${wan(L.cost)}`], ["未實現損益", `<span class="${tone(L.unrealized)}">${signed(L.unrealized)}</span>`],
           ["今年已領股息", `${money(L.year)} 元`, `累計 ${money(L.dividends)} 元`], ["已實現損益", `<span class="${tone(L.realized)}">${signed(L.realized)}</span>`]])}
         ${bullets(L.notes)}`);
+      put("ledger-split", L.splits.map((s, i) => `<div class="alert"><p>${esc(s.text)}</p><div class="row"><button type="button" data-split="${i}">補上分割紀錄</button></div></div>`).join(""));
     } else if (!result.ledger_error) {
+      put("ledger-split", "");
       put("ledger-top", "<h2>從第一筆成交開始記</h2><p>記下買進後，這裡會算損益、已領股息和年化報酬，除息提醒也會改用你手上的股數。</p>");
     }
     const sorted = [...entries].sort((a, b) => b.day.localeCompare(a.day)), more = sorted.length - shownEntries;
@@ -210,9 +223,15 @@
       ${more > 0 ? `<div class="row"><button type="button" id="more-entries">再看 ${Math.min(more, 50)} 筆</button></div>` : ""}`);
   }
 
+  function drawOverlap() {
+    const html = overlapBox();
+    put("setup-overlap", html);
+    put("custom-overlap", Object.keys(settings.custom).length ? html : "");
+  }
+
   function draw() {
     $("stamp").textContent = `${ymd(result.market_day)} 收盤價`;
-    if (result) { drawHome(); drawPlan(); drawFuture(); }
+    if (result) { drawHome(); drawPlan(); drawFuture(); drawOverlap(); }
     drawLedger();
   }
 
@@ -370,7 +389,14 @@
   });
 
   $("view-ledger").addEventListener("click", async ({ target }) => {
-    const { record, remove } = target.dataset;
+    const { record, remove, split } = target.dataset;
+    if (split !== undefined) {
+      const row = result.ledger.splits[+split];
+      target.disabled = true;
+      const failed = await saveEntries([row.entry]);
+      target.disabled = false;
+      return toast(failed ? "沒有存成功，請再按一次" : `已補上 ${row.code} 的分割紀錄`);
+    }
     if (record !== undefined) {
       const all = result.ledger.missing, rows = record === "all" ? all : [all[+record]];
       target.disabled = true;
