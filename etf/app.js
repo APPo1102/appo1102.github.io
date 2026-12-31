@@ -173,7 +173,7 @@
     put("future-main", `<h2>${last} 年後可能有多少</h2>
       ${list(f.scenarios.map((s) => line(`<b>${esc(s.name)}</b>`, `<b>${wan(final(s).total)}</b>`,
         `${esc(s.description)}。購買力約等於今天的 ${wan(final(s).real_total)}，那時月領約值今天的 ${money(final(s).real_month)} 元<span class="meter" style="display:block"><i style="width:${final(s).total / top * 100}%"></i></span>`)))}
-      <p class="note">累計投入 ${wan(final(f.scenarios[0]).contributed)}。過去年化價格 ${signedPct(f.price)}、含息 ${signedPct(f.total)}。${f.reinvest ? "股息再投入。" : "股息領出來，算在總額裡。"}</p>
+      <p class="note">累計投入 ${wan(final(f.scenarios[0]).contributed)}。過去年化價格 ${signedPct(f.price)}、含息 ${signedPct(f.total)}。試算用過去平均配息率 ${pct(f.past)}，不是目前的 ${pct(f.yield)}。${f.reinvest ? "股息再投入。" : "股息領出來，算在總額裡。"}</p>
       <h2>通膨</h2>${bullets(f.lines)}
       ${f.scenarios.map((s, i) => fold(`scene${i}`, `${esc(s.name)}逐年`, table(["年", "投入", "總額", "當年股息"], s.rows.map((r) => [r.pick ? `<b>${r.year}</b>` : r.year, wan(r.contributed), wan(r.total), money(r.dividends)])))).join("")}
       <h2>遇到大跌會少多少</h2>
